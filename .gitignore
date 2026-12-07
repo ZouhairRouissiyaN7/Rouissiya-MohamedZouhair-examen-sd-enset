@@ -1,0 +1,7 @@
+.env
+target/
+*.class
+*.jar
+!**/src/main/**
+.idea/workspace.xml
+.idea/.gitignore
