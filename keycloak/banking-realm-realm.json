@@ -1,0 +1,58 @@
+{
+  "realm": "banking-realm",
+  "enabled": true,
+  "displayName": "Banking Realm",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Administrator role" },
+      { "name": "USER", "description": "Regular user role" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "banking-client-ang",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": ["http://localhost:4200/*", "http://localhost:80/*"],
+      "webOrigins": ["http://localhost:4200", "http://localhost:80"],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@banking.com",
+      "firstName": "Admin",
+      "lastName": "Banking",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN", "USER"]
+    },
+    {
+      "username": "user",
+      "enabled": true,
+      "email": "user@banking.com",
+      "firstName": "User",
+      "lastName": "Banking",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "user123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["USER"]
+    }
+  ]
+}
